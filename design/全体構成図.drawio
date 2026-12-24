@@ -1,0 +1,202 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="aws-architecture" name="全体構成図">
+    <mxGraphModel dx="1037" dy="983" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="users" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;spacing=5;" value="&lt;b&gt;ECサイト利用者&lt;/b&gt;&lt;br&gt;Webブラウザ" vertex="1">
+          <mxGeometry height="65" width="150" x="40" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="hq" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;spacing=5;" value="&lt;b&gt;本社ネットワーク&lt;/b&gt;&lt;br&gt;203.0.113.0/28&lt;br&gt;管理画面の許可元" vertex="1">
+          <mxGeometry height="90" width="180" x="40" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="pay" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;spacing=5;" value="&lt;b&gt;決済代行会社&lt;/b&gt;&lt;br&gt;HTTPS API&lt;br&gt;固定IPを最大2つ登録" vertex="1">
+          <mxGeometry height="90" width="180" x="40" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="cf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;spacing=5;" value="&lt;b&gt;Amazon CloudFront&lt;/b&gt;&lt;br&gt;商品画像配信" vertex="1">
+          <mxGeometry height="70" width="190" x="300" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="osaka" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;spacing=5;" value="&lt;b&gt;大阪リージョン&lt;/b&gt;&lt;br&gt;ap-northeast-3&lt;br&gt;RDS自動バックアップコピー" vertex="1">
+          <mxGeometry height="100" width="260" x="1870" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="smtp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;spacing=5;" value="&lt;b&gt;自社SMTPサーバ&lt;/b&gt;&lt;br&gt;注文確認メール配信先" vertex="1">
+          <mxGeometry height="75" width="220" x="1870" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="tokyo" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f8ff;strokeColor=#5277a5;strokeWidth=2;dashed=1;verticalAlign=top;spacingTop=12;fontStyle=1;fontSize=18;" value="&lt;b&gt;AWS 東京リージョン（ap-northeast-1）&lt;/b&gt;" vertex="1">
+          <mxGeometry height="1310" width="1580" x="250" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#edf4ff;strokeColor=#3d6fa5;strokeWidth=2;dashed=1;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=16;" value="&lt;b&gt;prod-vpc　10.1.0.0/16&lt;/b&gt;" vertex="1">
+          <mxGeometry height="850" width="1500" x="290" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="az_a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8a9bad;strokeWidth=1.5;dashed=1;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=14;" value="&lt;b&gt;AZ：ap-northeast-1a&lt;/b&gt;" vertex="1">
+          <mxGeometry height="700" width="700" x="320" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="az_c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8a9bad;strokeWidth=1.5;dashed=1;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=14;" value="&lt;b&gt;AZ：ap-northeast-1c&lt;/b&gt;" vertex="1">
+          <mxGeometry height="700" width="700" x="1060" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="igw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;spacing=5;" value="&lt;b&gt;Internet Gateway&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="190" x="900" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="alb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;spacing=5;" value="&lt;b&gt;Application Load Balancer&lt;/b&gt;&lt;br&gt;Public / HTTPS :443&lt;br&gt;HTTP :80 → HTTPS :443" vertex="1">
+          <mxGeometry height="85" width="330" x="830" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="pub_a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff4e5;strokeColor=#d79b36;verticalAlign=top;spacingTop=7;fontStyle=1;" value="&lt;b&gt;パブリック サブネット A&lt;/b&gt;&lt;br&gt;10.1.1.0/24" vertex="1">
+          <mxGeometry height="145" width="650" x="345" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="pub_c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff4e5;strokeColor=#d79b36;verticalAlign=top;spacingTop=7;fontStyle=1;" value="&lt;b&gt;パブリック サブネット C&lt;/b&gt;&lt;br&gt;10.1.2.0/24" vertex="1">
+          <mxGeometry height="145" width="650" x="1085" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="nat_a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;spacing=5;" value="&lt;b&gt;NAT ゲートウェイ A&lt;/b&gt;&lt;br&gt;Elastic IP A" vertex="1">
+          <mxGeometry height="65" width="170" x="500" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="nat_c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;spacing=5;" value="&lt;b&gt;NAT ゲートウェイ C&lt;/b&gt;&lt;br&gt;Elastic IP C" vertex="1">
+          <mxGeometry height="65" width="170" x="1240" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="app_a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#5b9b65;verticalAlign=top;spacingTop=7;fontStyle=1;" value="&lt;b&gt;Private App Subnet A&lt;/b&gt;&lt;br&gt;10.1.11.0/24" vertex="1">
+          <mxGeometry height="190" width="650" x="345" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="app_c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#5b9b65;verticalAlign=top;spacingTop=7;fontStyle=1;" value="&lt;b&gt;プライベート サブネット C&lt;/b&gt;&lt;br&gt;10.1.12.0/24" vertex="1">
+          <mxGeometry height="190" width="650" x="1085" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="ecs_a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5277a5;fontSize=12;spacing=5;" value="&lt;b&gt;Amazon ECS on Fargate&lt;/b&gt;&lt;br&gt;タスク：AZ-Aに配置&lt;br&gt;Service Auto Scaling&lt;br&gt;最小2 / 最大14（全体）" vertex="1">
+          <mxGeometry height="100" width="340" x="500" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="ecs_c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5277a5;fontSize=12;spacing=5;" value="&lt;b&gt;Amazon ECS on Fargate&lt;/b&gt;&lt;br&gt;タスク：AZ-Cに配置&lt;br&gt;Service Auto Scaling&lt;br&gt;セール前に14タスクへ事前スケール" vertex="1">
+          <mxGeometry height="100" width="340" x="1240" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="db_a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3eafa;strokeColor=#9871b5;verticalAlign=top;spacingTop=7;fontStyle=1;" value="&lt;b&gt;プライベート サブネット A&lt;/b&gt;&lt;br&gt;10.1.21.0/24" vertex="1">
+          <mxGeometry height="170" width="650" x="345" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="db_c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3eafa;strokeColor=#9871b5;verticalAlign=top;spacingTop=7;fontStyle=1;" value="&lt;b&gt;プライベート サブネット C&lt;/b&gt;&lt;br&gt;10.1.22.0/24" vertex="1">
+          <mxGeometry height="170" width="650" x="1085" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="rds_primary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5277a5;fontSize=12;spacing=5;" value="&lt;b&gt;Amazon RDS for MySQL&lt;/b&gt;&lt;br&gt;プライマリ DB" vertex="1">
+          <mxGeometry height="75" width="220" x="500" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="rds_standby" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5277a5;fontSize=12;spacing=5;" value="&lt;b&gt;Amazon RDS for MySQL&lt;/b&gt;&lt;br&gt;スタンバイ（Multi-AZ）" vertex="1">
+          <mxGeometry height="75" width="240" x="1240" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;spacing=5;" value="&lt;b&gt;Amazon S3&lt;/b&gt;&lt;br&gt;商品画像保存&lt;br&gt;Gateway VPC エンドポイント" vertex="1">
+          <mxGeometry height="85" width="230" x="1880" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="sns" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;spacing=5;" value="&lt;b&gt;Amazon SNS&lt;/b&gt;&lt;br&gt;注文イベント" vertex="1">
+          <mxGeometry height="65" width="180" x="650" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="sqs_mail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;spacing=5;" value="&lt;b&gt;Amazon SQS&lt;/b&gt;&lt;br&gt;メール送信用キュー" vertex="1">
+          <mxGeometry height="65" width="190" x="390" y="1260" as="geometry" />
+        </mxCell>
+        <mxCell id="sqs_sales" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;spacing=5;" value="&lt;b&gt;Amazon SQS&lt;/b&gt;&lt;br&gt;売上集計用キュー" vertex="1">
+          <mxGeometry height="65" width="190" x="650" y="1260" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda_mail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;spacing=5;" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;メール送信" vertex="1">
+          <mxGeometry height="55" width="190" x="390" y="1350" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda_sales" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;spacing=5;" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;売上集計" vertex="1">
+          <mxGeometry height="55" width="190" x="650" y="1350" as="geometry" />
+        </mxCell>
+        <mxCell id="dlq_mail" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#c9a227;fontSize=11;size=18;" value="&lt;b&gt;DLQ&lt;/b&gt;&lt;br&gt;最大受信5回" vertex="1">
+          <mxGeometry height="50" width="190" x="390" y="1430" as="geometry" />
+        </mxCell>
+        <mxCell id="dlq_sales" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#c9a227;fontSize=11;size=18;" value="&lt;b&gt;DLQ&lt;/b&gt;&lt;br&gt;最大受信5回" vertex="1">
+          <mxGeometry height="50" width="190" x="650" y="1430" as="geometry" />
+        </mxCell>
+        <mxCell id="note_eip" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#c9a227;fontSize=11;size=18;" value="決済代行の登録上限：2 IP。&lt;br&gt;NAT ゲートウェイごとにEIPを1つ割り当て、&lt;br&gt;2つの固定IPで上限内に収める。" vertex="1">
+          <mxGeometry height="105" width="235" x="40" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="note_admin" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#c9a227;fontSize=11;size=18;" value="管理画面は本社グローバルIP&lt;br&gt;203.0.113.0/28 のみ許可。&lt;br&gt;本社VPNは今回の対象外。" vertex="1">
+          <mxGeometry height="100" width="205" x="70" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="note_dr" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#c9a227;fontSize=11;size=18;" value="東京リージョン全体の障害に備え、&lt;br&gt;RDS自動バックアップを大阪へコピー。&lt;br&gt;即時切替・RPO 1時間を保証するDRではない。" vertex="1">
+          <mxGeometry height="115" width="260" x="1870" y="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#c9a227;fontSize=11;size=18;" value="&lt;b&gt;凡例&lt;/b&gt;&lt;br&gt;青実線：利用者・アプリ通信&lt;br&gt;緑実線：内部処理・データ連携&lt;br&gt;紫破線：バックアップ／外部連携&lt;br&gt;枠：リージョン・VPC・AZ・サブネット" vertex="1">
+          <mxGeometry height="150" width="300" x="1500" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2878b5;strokeWidth=2;fontSize=12;labelBackgroundColor=#ffffff;" target="cf" value="① HTTPS（画像以外のWeb/API）">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="cf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4d8b57;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="s3" value="② 商品画像取得">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2878b5;strokeWidth=2;fontSize=12;labelBackgroundColor=#ffffff;" target="alb" value="③ Web/APIリクエスト（画像以外）">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="alb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2878b5;strokeWidth=2;fontSize=12;labelBackgroundColor=#ffffff;" target="ecs_a" value="④ HTTPS :443">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="alb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2878b5;strokeWidth=2;fontSize=12;labelBackgroundColor=#ffffff;" target="ecs_c" value="AZ分散">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="ecs_a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4d8b57;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="rds_primary" value="⑤ DB接続">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="ecs_c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4d8b57;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="rds_primary" value="DB接続">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="ecs_a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4d8b57;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="sns" value="⑦ 注文イベント">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="sns" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4d8b57;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="sqs_mail" value="配信">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="sns" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4d8b57;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="sqs_sales" value="配信">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="sqs_mail" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4d8b57;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="lambda_mail" value="取得・処理">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="sqs_sales" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4d8b57;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="lambda_sales" value="取得・処理">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="lambda_mail" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#8a6bb1;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="smtp" value="メール送信">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="rds_primary" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#8a6bb1;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="osaka" value="⑧ バックアップコピー">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="nat_a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#8a6bb1;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="pay" value="外向き通信（EIP A）">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="nat_c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#8a6bb1;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="pay" value="外向き通信（EIP C）">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="hq" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#8a6bb1;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="alb" value="管理画面アクセス（許可元制限）">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="ecs_a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4d8b57;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="users" value="注文完了応答">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="sqs_mail" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#8a6bb1;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="dlq_mail" value="失敗メッセージ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="sqs_sales" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#8a6bb1;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="dlq_sales" value="失敗メッセージ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note_scale" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#c9a227;fontSize=11;size=18;" value="タスク数の設計値：通常ピーク7タスク相当。&lt;br&gt;最小2 / 最大14。セール開始前に14へ事前スケール。&lt;br&gt;4 vCPU / 8 GB・40 req/s/台は負荷試験で検証する仮定。" vertex="1">
+          <mxGeometry height="105" width="290" x="1180" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="note_rds" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#c9a227;fontSize=11;size=18;" value="RDS マルチAZ：プライマリ / スタンバイ&lt;br&gt;DBサブネットはインターネット向け経路なし。&lt;br&gt;ストレージ・バックアップはKMS暗号化。" vertex="1">
+          <mxGeometry height="105" width="300" x="850" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="note_flow" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fffde7;strokeColor=#c9a227;fontSize=11;size=18;" value="注文確定後にSNSへイベント発行。&lt;br&gt;メール送信・売上集計は別キューで非同期処理。&lt;br&gt;各キューにDLQを設定。" vertex="1">
+          <mxGeometry height="100" width="300" x="850" y="1290" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="igw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2878b5;strokeWidth=2;fontSize=12;labelBackgroundColor=#ffffff;" target="alb" value="IGW経由">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="ecs_a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#8a6bb1;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="nat_a" value="同一AZのNAT経由">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" edge="1" parent="1" source="ecs_c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#8a6bb1;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="nat_c" value="同一AZのNAT経由">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" edge="1" parent="1" source="ecs_a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#8a6bb1;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="s3" value="S3 ゲートウェイ エンドポイント">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" edge="1" parent="1" source="rds_primary" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#8a6bb1;strokeWidth=1.7;fontSize=11;labelBackgroundColor=#ffffff;" target="rds_standby" value="Multi-AZ同期レプリケーション／フェイルオーバー">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
