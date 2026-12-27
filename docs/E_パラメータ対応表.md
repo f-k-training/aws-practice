@@ -21,9 +21,3 @@
 | DB SG 名 | `db_security_group_name` | `aws_security_group.db` | アプリ SG からの MySQL 通信を許可 |
 | アプリケーション待受ポート | `app_port` | ALB SG・アプリ SG | 8080 |
 | DB 待受ポート | `db_port` | DB SG | 3306 |
-
-## 補足
-
-- 変数に渡す具体的な値は `terraform/envs/prod/terraform.tfvars.example` に記載する。
-- ルートテーブルの関連付けや経路など、設計上の固定値はモジュール内のリソース定義に記載している。
-- 管理画面の接続元制限（本社グローバル IP）は、公開 EC サイト向け ALB の SG 全体を制限する値ではない。管理画面専用の経路・アクセス制御方式を設計書側で確定したうえで、別途実装対象にする。
