@@ -1,6 +1,6 @@
 resource "aws_security_group" "alb" {
   name        = var.alb_security_group_name
-  description = "ALB への HTTP/HTTPS 通信を許可"
+  description = "Allow HTTP/HTTPS traffic to ALB"
   vpc_id      = var.vpc_id
 
   ingress {
@@ -20,7 +20,7 @@ resource "aws_security_group" "alb" {
   }
 
   egress {
-    description = "ALB からアプリケーションへの通信"
+    description = "Traffic from ALB to application"
     from_port   = var.app_port
     to_port     = var.app_port
     protocol    = "tcp"
@@ -34,11 +34,11 @@ resource "aws_security_group" "alb" {
 
 resource "aws_security_group" "app" {
   name        = var.app_security_group_name
-  description = "ALB からのアプリケーション通信のみ許可"
+  description = "Allow Application traffic from ALB"
   vpc_id      = var.vpc_id
 
   ingress {
-    description     = "ALB からの通信"
+    description     = "Traffic from ALB"
     from_port       = var.app_port
     to_port         = var.app_port
     protocol        = "tcp"
@@ -46,7 +46,7 @@ resource "aws_security_group" "app" {
   }
 
   egress {
-    description = "外部 API・AWS サービスへの送信通信"
+    description = "Outbound traffic to external APIs and AWS services"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
@@ -60,11 +60,11 @@ resource "aws_security_group" "app" {
 
 resource "aws_security_group" "db" {
   name        = var.db_security_group_name
-  description = "アプリケーションからの MySQL 通信のみ許可"
+  description = "Allow MySQL traffic from application"
   vpc_id      = var.vpc_id
 
   ingress {
-    description     = "アプリケーションからの MySQL 通信"
+    description     = "MySQL traffic from application"
     from_port       = var.db_port
     to_port         = var.db_port
     protocol        = "tcp"
