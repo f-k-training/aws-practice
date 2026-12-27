@@ -1,0 +1,83 @@
+# このファイルは提出・共有用のパラメータ例です。
+# 実行時は terraform.tfvars にコピーするか、-var-file で指定します。
+
+project     = "training-aws-migration"
+environment = "prod"
+aws_region  = "ap-northeast-1"
+
+vpc_name = "prod-vpc"
+vpc_cidr = "10.1.0.0/16"
+
+subnets = {
+  public_a = {
+    name              = "prod-public-a"
+    cidr_block        = "10.1.1.0/24"
+    availability_zone = "ap-northeast-1a"
+    type              = "public"
+  }
+  app_a = {
+    name              = "prod-app-a"
+    cidr_block        = "10.1.11.0/24"
+    availability_zone = "ap-northeast-1a"
+    type              = "app"
+  }
+  db_a = {
+    name              = "prod-db-a"
+    cidr_block        = "10.1.21.0/24"
+    availability_zone = "ap-northeast-1a"
+    type              = "db"
+  }
+  public_c = {
+    name              = "prod-public-c"
+    cidr_block        = "10.1.2.0/24"
+    availability_zone = "ap-northeast-1c"
+    type              = "public"
+  }
+  app_c = {
+    name              = "prod-app-c"
+    cidr_block        = "10.1.12.0/24"
+    availability_zone = "ap-northeast-1c"
+    type              = "app"
+  }
+  db_c = {
+    name              = "prod-db-c"
+    cidr_block        = "10.1.22.0/24"
+    availability_zone = "ap-northeast-1c"
+    type              = "db"
+  }
+}
+
+igw_name                = "prod-igw"
+public_route_table_name = "prod-rt-public"
+app_route_tables = {
+  app_a = {
+    name       = "prod-rt-app-a"
+    subnet_key = "app_a"
+    nat_key    = "nat_a"
+  }
+  app_c = {
+    name       = "prod-rt-app-c"
+    subnet_key = "app_c"
+    nat_key    = "nat_c"
+  }
+}
+db_route_table_name = "prod-rt-db"
+
+nat_gateways = {
+  nat_a = {
+    name       = "prod-nat-a"
+    subnet_key = "public_a"
+  }
+  nat_c = {
+    name       = "prod-nat-c"
+    subnet_key = "public_c"
+  }
+}
+
+s3_endpoint_name = "prod-vpce-s3"
+
+alb_security_group_name = "prod-sg-alb"
+app_security_group_name = "prod-sg-app"
+db_security_group_name  = "prod-sg-db"
+app_port                = 8080
+db_port                 = 3306
