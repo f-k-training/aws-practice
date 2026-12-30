@@ -47,4 +47,5 @@ module "security" {
   db_security_group_name   = var.db_security_group_name
   app_port                 = var.app_port
   db_port                  = var.db_port
+  subnet_ids               = module.network.subnet_ids
 }
