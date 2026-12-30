@@ -27,5 +27,5 @@ variable "db_port" {
 }
 
 variable "subnet_ids" {
-  type = string
+  type = map(string)
 }
