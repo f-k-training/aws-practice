@@ -40,12 +40,13 @@ module "network" {
 module "security" {
   source = "../../modules/security"
 
-  vpc_id                   = module.network.vpc_id
-  vpc_cidr                 = var.vpc_cidr
-  alb_security_group_name  = var.alb_security_group_name
-  app_security_group_name  = var.app_security_group_name
-  db_security_group_name   = var.db_security_group_name
-  app_port                 = var.app_port
-  db_port                  = var.db_port
-  subnet_ids               = module.network.subnet_ids
+  vpc_id                  = module.network.vpc_id
+  vpc_cidr                = var.vpc_cidr
+  alb_security_group_name = var.alb_security_group_name
+  app_security_group_name = var.app_security_group_name
+  db_security_group_name  = var.db_security_group_name
+  app_port                = var.app_port
+  db_port                 = var.db_port
+  subnet_ids              = module.network.subnet_ids
 }
+
