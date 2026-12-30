@@ -27,6 +27,5 @@ variable "db_port" {
 }
 
 variable "subnet_ids" {
-  description = "Network moduleから受け取るサブネットID一覧"
   type        = list(string)
 }
